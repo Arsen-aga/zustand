@@ -1,8 +1,24 @@
-import type { Vegetable } from '../types/types';
+import type { VegetableItem } from '../types/types';
 
-export const INITIAL_CART: Record<Vegetable, number> = {
-  tomatoes: 0,
-  cucumbers: 0,
-  potatoes: 0,
-  carrots: 0,
-};
+export const INITIAL_CART:  VegetableItem[] = [
+  {
+    id: '1',
+    name: 'помидоры',
+    quantity: 0,
+  },
+  {
+    id: '2',
+    name: 'огурцы',
+    quantity: 0,
+  },
+  {
+    id: '3',
+    name: 'картофель',
+    quantity: 0,
+  },
+  {
+    id: '4',
+    name: 'морковь',
+    quantity: 0,
+  },
+];

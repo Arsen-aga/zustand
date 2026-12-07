@@ -1,16 +1,23 @@
 import { create } from 'zustand';
 import { type CartSlice } from '../../types/types';
-import { type Vegetable } from '../../types/types';
 import { INITIAL_CART } from '../../mocks/cart';
 import { immer } from 'zustand/middleware/immer';
 
-const useCartStore = create<CartSlice>()(immer((set) => ({
+const useCartStore = create<CartSlice>()(immer((set, get) => ({
   cart: { items: INITIAL_CART, isLoading: false },
-  addToCart: (v: Vegetable) => set((state) => {
-    state.cart.items[v]++;
+  addToCart: (id: string) => set((state) => {
+    const findItem = state.cart.items.find((item) => item.id === id);
+    if(findItem) {
+      findItem.quantity = (findItem.quantity ?? 0) + 1;
+      console.log('addToCart', findItem);
+    }
   }),
-  removeFromCart: (v: Vegetable) => set((state) => {
-    state.cart.items[v]--;
+  removeFromCart: (id: string) => set((state) => {
+    const findItem = state.cart.items.find((item) => item.id === id);
+    if(findItem) {
+      findItem.quantity = (findItem.quantity ?? 0) - 1;
+      console.log('removeFromCart', state.cart.items);
+    }
   }),
   checkout: async () => {
     await new Promise((resolve) => setTimeout(resolve, 1000));

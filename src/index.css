@@ -94,3 +94,25 @@ p {
   padding: 40px;
   width: 100%;
 }
+
+button{
+  background: #64df2c;
+  color: var(--bg);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: var(--heading);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  &:hover{
+    background: #53c223;
+  }
+  &:active{
+    background: #42a01c;
+  }
+  &:focus{
+    outline: none;
+  }
+}

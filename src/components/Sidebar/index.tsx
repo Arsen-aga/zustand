@@ -1,4 +1,4 @@
-import styles from './Sidebar.module.css';
+import styles from './styles.module.css';
 import { Link } from 'react-router-dom';
 
 export function Sidebar() {
@@ -10,10 +10,10 @@ export function Sidebar() {
             <Link to="/">Главная</Link>
           </li>
           <li>
-            <Link to="/orders">Заказы</Link>
+            <Link to="/cart">Корзина</Link>
           </li>
           <li>
-            <Link to="/cart">Корзина</Link>
+            <Link to="/orders">Заказы</Link>
           </li>
           <li>
             <Link to="/settings">Настройки</Link>

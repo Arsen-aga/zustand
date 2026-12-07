@@ -1,28 +1,35 @@
 export type Vegetable = 'tomatoes' | 'cucumbers' | 'potatoes' | 'carrots';
 
+export interface VegetableItem {
+  id?: string;
+  name: string;
+  quantity?: number;
+  price?: number;
+}
+
 export interface WarehouseSlice {
   warehouse: { items: VegetableItem[] };
-  increase: (v: Vegetable) => void;
-  decrease: (v: Vegetable) => void;
+  increaseWarehouse: (id: string) => void;
+  decreaseWarehouse: (id: string) => void;
   resetAll: () => void;
 }
 
 export interface CartSlice {
-  cart: { items: Record<Vegetable, number>; isLoading: boolean };
-  addToCart: (v: Vegetable) => void;
-  removeFromCart: (v: Vegetable) => void;
+  cart: { items: VegetableItem[]; isLoading: boolean };
+  addToCart: (id: string) => void;
+  removeFromCart: (id: string) => void;
   checkout: () => Promise<void>;
 }
 
 export interface Order {
   id: string;
   date: string;
-  items: Record<Vegetable, number>;
+  items: VegetableItem[];
   total: number;
 }
 
 export interface OrdersSlice {
-  orders: Array<Order>;
+  orders: Order[];
   addOrder: (order: Order) => void;
 }
 
@@ -32,12 +39,3 @@ export interface SettingsSlice {
   toggleShowEmpty: () => void;
 }
 
-export type AppStore = WarehouseSlice & CartSlice & OrdersSlice & SettingsSlice;
-
-
-export interface VegetableItem {
-  id?: string;
-  name: string;
-  quantity?: number;
-  price?: number;
-}
