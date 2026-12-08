@@ -1,31 +1,39 @@
 import { create } from 'zustand';
-import { type CartSlice } from '../../types/types';
-import { INITIAL_CART } from '../../mocks/cart';
+import { type CartSlice, VegetableItem } from '../../types/types';
 import { immer } from 'zustand/middleware/immer';
 
 const useCartStore = create<CartSlice>()(immer((set, get) => ({
-  cart: { items: INITIAL_CART, isLoading: false },
-  addToCart: (id: string) => set((state) => {
-    const findItem = state.cart.items.find((item) => item.id === id);
+  cart: { items: [], isLoading: false },
+  addToCart: (vegetable: VegetableItem) => set((state) => {
+    const findItem = state.cart.items.length && state.cart.items?.find((item) => item?.id === vegetable.id);
+    if(state.cart.items.length === 0 || findItem === undefined) {
+      state.cart.items.push({...vegetable, quantity: 1});
+    }
     if(findItem) {
-      findItem.quantity = (findItem.quantity ?? 0) + 1;
-      console.log('addToCart', findItem);
+      findItem.quantity = findItem.quantity ? findItem.quantity + 1 : 1;
     }
   }),
-  removeFromCart: (id: string) => set((state) => {
-    const findItem = state.cart.items.find((item) => item.id === id);
+  removeFromCart: (vegetable: VegetableItem) => set((state) => {
+    const findItem = state.cart.items.length && state.cart.items.find((item) => item.id === vegetable.id);
     if(findItem) {
       findItem.quantity = (findItem.quantity ?? 0) - 1;
-      console.log('removeFromCart', state.cart.items);
     }
   }),
+  deleteFromCart: (vegetable: VegetableItem) => set((state) => {
+    state.cart.items = state.cart.items.filter((item) => item.id !== vegetable.id);
+  }),
+  clearCart: () => set((state) => {
+    state.cart.items = [];
+  }),
   checkout: async () => {
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    set((state) => {
-      state.cart.items = INITIAL_CART;
-      state.cart.isLoading = false;
-    });
+    // await new Promise((resolve) => setTimeout(resolve, 1000));
+    // set((state) => {
+    //   state.cart.items = INITIAL_CART;
+    //   state.cart.isLoading = false;
+    // });
   },
+  findItemInCart: (id: string) => get().cart.items.find((item) => item.id === id),
+  getTotalPrice: () => get().cart.items.reduce((acc, item) => acc + (item.price ?? 0) * (item.quantity ?? 0), 0),
 })));
 
 

@@ -1,5 +1,5 @@
 import styles from './styles.module.css';
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 
 export function Sidebar() {
   return (
@@ -7,16 +7,16 @@ export function Sidebar() {
       <nav>
         <ul>
           <li>
-            <Link to="/">Главная</Link>
+            <NavLink to="/" className={({ isActive }) => isActive ? styles.active : ''}>Главная</NavLink>
           </li>
           <li>
-            <Link to="/cart">Корзина</Link>
+            <NavLink to="/cart" className={({ isActive }) => isActive ? styles.active : ''}>Корзина</NavLink>
           </li>
           <li>
-            <Link to="/orders">Заказы</Link>
+            <NavLink to="/orders" className={({ isActive }) => isActive ? styles.active : ''}>Заказы</NavLink>
           </li>
           <li>
-            <Link to="/settings">Настройки</Link>
+            <NavLink to="/settings" className={({ isActive }) => isActive ? styles.active : ''}>Настройки</NavLink>
           </li>
         </ul>
       </nav>

@@ -10,15 +10,19 @@ export interface VegetableItem {
 export interface WarehouseSlice {
   warehouse: { items: VegetableItem[] };
   increaseWarehouse: (id: string) => void;
-  decreaseWarehouse: (id: string) => void;
+  decreaseWarehouse: (vegetable: VegetableItem) => void;
   resetAll: () => void;
 }
 
 export interface CartSlice {
   cart: { items: VegetableItem[]; isLoading: boolean };
-  addToCart: (id: string) => void;
-  removeFromCart: (id: string) => void;
+  addToCart: (vegetable: VegetableItem  ) => void;
+  removeFromCart: (vegetable: VegetableItem) => void;
+  deleteFromCart: (vegetable: VegetableItem) => void;
   checkout: () => Promise<void>;
+  getTotalPrice: () => number;
+  clearCart: () => void;
+  findItemInCart: (id: string) => VegetableItem | undefined;
 }
 
 export interface Order {

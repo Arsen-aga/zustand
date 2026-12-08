@@ -7,6 +7,7 @@ const useSettingsStore = create<SettingsSlice>()(immer((set) => ({
   settings: INITIAL_SETTINGS,
   toggleTheme: () => set((state) => {
     state.settings.theme = state.settings.theme === 'light' ? 'dark' : 'light';
+    console.log(state.settings.theme);
   }),
   toggleShowEmpty: () => set((state) => {
     state.settings.showEmpty = !state.settings.showEmpty;

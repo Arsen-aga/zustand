@@ -1,4 +1,4 @@
-import { Order, VegetableItem } from '../../types/types';
+import { Order } from '../../types/types';
 import OrderItem from '../OrderItem';
 import styles from './styles.module.css';
 

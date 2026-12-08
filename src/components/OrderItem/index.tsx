@@ -7,30 +7,21 @@ interface OrderItemProps {
 }
 
 const OrderItem = ({ order, index }: OrderItemProps) => {
-
-
-
   return (
     <div className={styles.item}>
-      
-      {/* <div className={styles.itemName}>
-        <h4>{vegetable.name}</h4>
-      </div>
-      <div className={styles.itemInfo}>
-        {vegetable.quantity && <p>Количество {place === 'warehouse' ? 'на складе:' : 'в корзине:'} {vegetable.quantity}</p>}
-        {vegetable.price && <p>Стоимость: {vegetable.price}₽</p>}
-        <div className={styles.itemButtons}>
-          {place === 'warehouse' && count === 0 && <button onClick={ incrementCount}
-          className={styles.addButton}>
-            Добавить в корзину
-          </button>}
-          {place === 'warehouse' && count > 0 && <div className={styles.itemCount}>
-            <button className={styles.itemCountButton} onClick={decrementCount}>-</button>
-            <span>{count}</span>
-            <button className={styles.itemCountButton} onClick={incrementCount}>+</button>
-            </div>}
+        <h4>Заказ №{index + 1}</h4>
+        <p>Дата заказа: {new Date(order.date).toLocaleDateString()}</p>
+        <div className={styles.itemList}>
+          {order.items.map((item: VegetableItem) => (
+            <div key={item.id} className={styles.itemListRow}>
+              <h5>{item.name}</h5>
+              <p>Количество: {item.quantity}</p>
+              <p>Цена: {item.price}₽</p>
+              <p>Всего: {item.quantity ? item.quantity * (item.price ?? 0) : 0}₽</p>
+            </div>
+          ))}
         </div>
-      </div> */}
+        <p>Общая стоимость: {order.total}₽</p>
     </div>
   );
 };

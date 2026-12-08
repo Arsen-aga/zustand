@@ -3,6 +3,7 @@ import useOrdersStore from "./slices/orders";
 import useSettingsStore from "./slices/settings";
 import useWarehouseStore from "./slices/warehouse";
 import { cartStore } from "./slices/cart";
+import { VegetableItem } from "../types/types";
 
 export const useCartItems = () => useCartStore((state) => state.cart.items);
 export const useOrders = () => useOrdersStore((state) => state.orders);
@@ -13,10 +14,7 @@ export const useShowEmpty = () => useSettingsStore((state) => state.settings.sho
 export const useIsLoading = () => useCartStore((state) => state.cart.isLoading);
 
 
-export const increaseWarehouse = (id: string) => useWarehouseStore((state) => state.increaseWarehouse(id));
-export const decreaseWarehouse = (id: string) => useWarehouseStore((state) => state.decreaseWarehouse(id));
-export const addToCart = (id: string) => cartStore().addToCart(id);
-export const removeFromCart = (id: string) => cartStore().removeFromCart(id);
 
-
-export const findItemInCart = (id: string) => useCartStore().cart.items.find((item) => item.id === id);
+export const addToCart = (vegetable: VegetableItem) => cartStore().addToCart(vegetable);
+export const removeFromCart = (vegetable: VegetableItem) => cartStore().removeFromCart(vegetable);
+export const deleteFromCart = (vegetable: VegetableItem) => cartStore().deleteFromCart(vegetable);
